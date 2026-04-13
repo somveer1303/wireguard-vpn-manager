@@ -1,0 +1,20 @@
+{
+  "name": "wg-vpn-manager",
+  "version": "1.0.0",
+  "description": "WireGuard VPN server manager with multi-user support and QR code generation",
+  "type": "module",
+  "main": "src/cli.js",
+  "bin": {
+    "wg-manager": "./bin/wg-manager.js"
+  },
+  "scripts": {
+    "start": "node bin/wg-manager.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "qrcode": "^1.5.3"
+  }
+}
