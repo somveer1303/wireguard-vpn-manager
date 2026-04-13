@@ -26,7 +26,7 @@ export async function addUser(name, opts) {
 
     if (opts.qr) {
       const QRCode = (await import('qrcode')).default;
-      const qr = await QRCode.toString(conf, { type: 'terminal', small: true });
+      const qr = await QRCode.toString(conf, { type: 'utf8' });
       console.log(qr);
     }
     return;
@@ -72,7 +72,7 @@ export async function addUser(name, opts) {
 
   if (opts.qr) {
     const QRCode = (await import('qrcode')).default;
-    const qr = await QRCode.toString(clientConf, { type: 'terminal', small: true });
+    const qr = await QRCode.toString(clientConf, { type: 'utf8' });
     console.log(qr);
   }
 }

@@ -18,7 +18,7 @@ export async function showQr(name, opts) {
   const conf = generateClientConf(state, name);
 
   // Display QR in terminal
-  const qrTerminal = await QRCode.toString(conf, { type: 'terminal', small: true });
+  const qrTerminal = await QRCode.toString(conf, { type: 'utf8' });
   console.log(`QR code for user '${name}':`);
   console.log('');
   console.log(qrTerminal);
