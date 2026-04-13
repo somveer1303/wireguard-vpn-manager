@@ -1,5 +1,5 @@
 import { requireRoot } from '../utils/permissions.js';
-import { runScript } from '../utils/shell.js';
+import { runScript, commandExists, runShell } from '../utils/shell.js';
 import { loadState, saveState, saveClientConfig } from '../state/store.js';
 import { generateServerConf } from '../config/server-conf.js';
 import { generateClientConf } from '../config/client-conf.js';
@@ -25,9 +25,7 @@ export async function addUser(name, opts) {
     console.log(conf);
 
     if (opts.qr) {
-      const QRCode = (await import('qrcode')).default;
-      const qr = await QRCode.toString(conf, { type: 'utf8' });
-      console.log(qr);
+      await printQr(conf);
     }
     return;
   }
@@ -71,8 +69,18 @@ export async function addUser(name, opts) {
   console.log(clientConf);
 
   if (opts.qr) {
+    await printQr(clientConf);
+  }
+}
+
+async function printQr(conf) {
+  if (commandExists('qrencode')) {
+    const escaped = conf.replace(/'/g, `'\\''`);
+    process.stdout.write(runShell(`printf '%s' '${escaped}' | qrencode -t ansiutf8`));
+    console.log('');
+  } else {
     const QRCode = (await import('qrcode')).default;
-    const qr = await QRCode.toString(clientConf, { type: 'utf8' });
+    const qr = await QRCode.toString(conf, { type: 'utf8' });
     console.log(qr);
   }
 }
